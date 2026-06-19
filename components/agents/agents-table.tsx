@@ -10,7 +10,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { ScoreBar } from "@/components/common/score-bar";
 import { AddressChip } from "@/components/common/address-chip";
-import { formatAmount, shortId } from "@/lib/format";
+import { formatAmount, mistToSui, shortId } from "@/lib/format";
 import type { Agent } from "@/types/api";
 
 export function AgentsTable({
@@ -80,7 +80,7 @@ export function AgentsTable({
                 {formatAmount(a.totalActions)}
               </TableCell>
               <TableCell className="text-right font-mono text-xs tabular-nums">
-                {formatAmount(a.spendLimit)}
+                {mistToSui(a.spendLimit)} SUI
               </TableCell>
             </TableRow>
           ))}

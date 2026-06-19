@@ -17,7 +17,7 @@ async function forward(req: Request, ctx: Ctx): Promise<Response> {
   if (RELAYER_API_KEY) headers["x-api-key"] = RELAYER_API_KEY;
 
   const init: RequestInit = { method: req.method, headers, cache: "no-store" };
-  if (req.method === "POST") {
+  if (req.method === "POST" || req.method === "PATCH") {
     headers["content-type"] = "application/json";
     init.body = await req.text();
   }
@@ -42,5 +42,9 @@ export async function GET(req: Request, ctx: Ctx) {
 }
 
 export async function POST(req: Request, ctx: Ctx) {
+  return forward(req, ctx);
+}
+
+export async function DELETE(req: Request, ctx: Ctx) {
   return forward(req, ctx);
 }

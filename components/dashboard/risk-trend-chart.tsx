@@ -38,7 +38,7 @@ export function RiskTrendChart({ actions }: { actions: ActionRecord[] }) {
 
   return (
     <ResponsiveContainer width="100%" height={200}>
-      <LineChart data={data} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
+      <LineChart data={data} margin={{ top: 8, right: 12, left: 4, bottom: 0 }}>
         <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
         <XAxis dataKey="label" tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} tickLine={false} axisLine={false} />
         <YAxis
@@ -46,7 +46,8 @@ export function RiskTrendChart({ actions }: { actions: ActionRecord[] }) {
           tick={{ fontSize: 11, fill: "var(--muted-foreground)" }}
           tickLine={false}
           axisLine={false}
-          width={32}
+          width={40}
+          tickFormatter={(v) => `${v}%`}
         />
         <Tooltip
           contentStyle={{

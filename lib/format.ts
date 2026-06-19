@@ -87,6 +87,13 @@ export const DECISION_TONE: Record<Decision, Tone> = {
   Pending: "muted",
 };
 
+export const SEVERITY_TONE: Record<string, Tone> = {
+  CRITICAL: "danger",
+  HIGH: "warning",
+  MEDIUM: "info",
+  LOW: "success",
+};
+
 export const DECISION_HEX: Record<Decision, string> = {
   Approved: "#22c55e",
   Escalated: "#f59e0b",

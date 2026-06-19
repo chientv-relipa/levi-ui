@@ -1,9 +1,14 @@
-import { apiGet, apiPost, qs } from "./client";
+import { apiDelete, apiGet, apiPost, qs } from "./client";
 import type {
   ActionRecord,
   ActionsList,
   Agent,
   AgentsList,
+  Approvals,
+  PoliciesResponse,
+  Policy,
+  LibraryRule,
+  CreatePolicyInput,
   BuildSubmitResult,
   BuiltTx,
   CheckRegistration,
@@ -19,6 +24,16 @@ import type {
 
 export const getSystemConfig = () => apiGet<SystemConfig>("system/config");
 export const getStats = () => apiGet<Stats>("stats");
+export const getApprovals = () => apiGet<Approvals>("approvals");
+export const getPolicies = (agent?: string) =>
+  apiGet<PoliciesResponse>(`policies${qs({ agent })}`);
+export const setPolicyActive = (id: string, active: boolean, agent?: string) =>
+  apiPost<{ id: string; active: boolean }>(`policies/${id}${qs({ agent })}`, { active });
+export const createPolicy = (b: CreatePolicyInput, agent?: string) =>
+  apiPost<Policy>(`policies${qs({ agent })}`, b);
+export const deletePolicy = (id: string, agent?: string) =>
+  apiDelete<{ id: string; deleted: boolean }>(`policies/${id}${qs({ agent })}`);
+export const getRuleLibrary = () => apiGet<{ rules: LibraryRule[] }>("policies/library");
 export const listAgents = () => apiGet<AgentsList>("agents");
 export const getAgent = (id: string) => apiGet<Agent>(`agents/${id}`);
 export const myAgents = (owner: string) => apiGet<AgentsList>(`agents${qs({ owner })}`);

@@ -29,10 +29,10 @@ export function AllowListEditor({ agent }: { agent: Agent }) {
         <ul className="space-y-2">
           {agent.allowedTargets.map((t) => (
             <li
-              key={t.packageId}
+              key={t.target}
               className="flex items-center justify-between gap-2 rounded-md border px-3 py-2"
             >
-              <AddressChip value={t.packageId} kind="address" />
+              <AddressChip value={t.target} kind="address" />
               <div className="flex items-center gap-2">
                 <Badge
                   variant="outline"
@@ -51,7 +51,7 @@ export function AllowListEditor({ agent }: { agent: Agent }) {
                     build={() =>
                       api.buildUpdateTarget(agent.agentId, {
                         ownerAddress: account.address,
-                        target: t.packageId,
+                        target: t.target,
                         allowed: !t.allowed,
                       })
                     }

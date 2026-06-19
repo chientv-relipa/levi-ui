@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { useCurrentAccount } from "@mysten/dapp-kit";
+import { Ed25519Keypair } from "@mysten/sui/keypairs/ed25519";
 import { useQueryClient } from "@tanstack/react-query";
-import { Bot, Loader2, Wallet } from "lucide-react";
+import { Bot, Loader2, Sparkles, Wallet } from "lucide-react";
 import { toast } from "sonner";
 import {
   Dialog,
@@ -105,7 +106,28 @@ export function DeployAgentDialog({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="agent-wallet">Agent wallet address</Label>
+            <div className="flex items-center justify-between gap-2">
+              <Label htmlFor="agent-wallet">Agent wallet address</Label>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => account && setAgentWallet(account.address)}
+                  disabled={!account}
+                  className="flex items-center gap-1 text-xs text-primary hover:underline disabled:opacity-50"
+                >
+                  <Wallet className="size-3" />
+                  Use my address
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAgentWallet(Ed25519Keypair.generate().getPublicKey().toSuiAddress())}
+                  className="flex items-center gap-1 text-xs text-muted-foreground hover:underline"
+                >
+                  <Sparkles className="size-3" />
+                  Generate test address
+                </button>
+              </div>
+            </div>
             <div className="relative">
               <Wallet className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
@@ -116,6 +138,11 @@ export function DeployAgentDialog({
                 className="pl-8 font-mono text-xs"
               />
             </div>
+            <p className="text-xs text-muted-foreground">
+              To test in the <span className="font-medium">Playground</span>, use{" "}
+              <span className="font-medium">your connected address</span> — only that wallet can sign
+              the agent&apos;s actions.
+            </p>
           </div>
 
           <div className="space-y-1.5">

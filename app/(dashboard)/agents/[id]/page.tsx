@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import {
   Activity,
-  ArrowLeft,
   ArrowRight,
   BadgeCheck,
+  ChevronRight,
+  Settings2,
   ShieldAlert,
   ShieldCheck,
   TriangleAlert,
@@ -19,6 +20,7 @@ import { ActionsTable } from "@/components/actions/actions-table";
 import { AgentLifecycleControls } from "@/components/agents/agent-lifecycle-controls";
 import { DeleteAgentButton } from "@/components/agents/delete-agent-button";
 import { AllowListEditor } from "@/components/agents/allow-list-editor";
+import { AgentPolicies } from "@/components/agents/agent-policies";
 import { IntegrationDirective } from "@/components/agents/integration-directive";
 import { EmptyState } from "@/components/common/empty-state";
 import { Badge } from "@/components/ui/badge";
@@ -26,7 +28,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useActions, useAgent, useSystemConfig } from "@/lib/hooks/queries";
-import { formatAmount, formatDate, mistToSui, riskTier, toneClasses } from "@/lib/format";
+import { formatAmount, formatDate, mistToSui, riskTier, shortId, toneClasses } from "@/lib/format";
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -56,6 +58,15 @@ export default function AgentDetailPage() {
 
   return (
     <div className="space-y-6">
+      {/* breadcrumb */}
+      <nav className="flex items-center gap-1 text-sm text-muted-foreground">
+        <Link href="/my-agents" className="hover:text-foreground">
+          My Agents
+        </Link>
+        <ChevronRight className="size-3.5" />
+        <span className="font-mono text-foreground">{a.name || shortId(a.agentId)}</span>
+      </nav>
+
       {/* header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-center gap-4">
@@ -83,12 +94,12 @@ export default function AgentDetailPage() {
           </div>
         </div>
         <div className="flex items-center gap-2">
+          <a href="#allow-list" className={buttonVariants({ variant: "outline", size: "sm" })}>
+            <Settings2 className="size-4" />
+            Configure
+          </a>
           <AgentLifecycleControls agent={a} />
           <DeleteAgentButton agent={a} mode="button" onSuccess={() => router.push("/my-agents")} />
-          <Link href="/my-agents" className={buttonVariants({ variant: "outline", size: "sm" })}>
-            <ArrowLeft className="size-4" />
-            Back
-          </Link>
         </div>
       </div>
 
@@ -131,7 +142,7 @@ export default function AgentDetailPage() {
           </CardHeader>
           <CardContent className="space-y-1">
             <Link
-              href="/actions"
+              href="/activity"
               className="flex items-center justify-between rounded-md px-2 py-2 text-sm hover:bg-muted"
             >
               View activity logs <ArrowRight className="size-4 text-muted-foreground" />
@@ -143,7 +154,7 @@ export default function AgentDetailPage() {
               Manage allow-list <ArrowRight className="size-4 text-muted-foreground" />
             </a>
             <Link
-              href="/actions"
+              href="/activity"
               className="flex items-center justify-between rounded-md px-2 py-2 text-sm hover:bg-muted"
             >
               Security incidents <ArrowRight className="size-4 text-muted-foreground" />
@@ -202,6 +213,29 @@ export default function AgentDetailPage() {
               </span>
             </Row>
           </div>
+        </CardContent>
+      </Card>
+
+      {/* per-agent firewall policies */}
+      <Card className="card-hover">
+        <CardHeader className="flex flex-row items-center justify-between">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="size-4 text-primary" />
+            <CardTitle className="text-base">Firewall policies</CardTitle>
+          </div>
+          <Link
+            href="/policies"
+            className={buttonVariants({ variant: "outline", size: "sm" })}
+          >
+            Policy Center <ArrowRight className="size-4" />
+          </Link>
+        </CardHeader>
+        <CardContent>
+          <p className="mb-3 text-xs text-muted-foreground">
+            These guards apply to this agent only. Toggle to enable/disable enforcement for its
+            actions.
+          </p>
+          <AgentPolicies agentId={a.agentId} />
         </CardContent>
       </Card>
 

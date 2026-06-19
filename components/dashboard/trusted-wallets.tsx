@@ -12,7 +12,7 @@ export function TrustedWallets({ agents }: { agents: Agent[] }) {
   const counts = new Map<string, number>();
   for (const a of agents) {
     for (const t of a.allowedTargets) {
-      if (t.allowed) counts.set(t.packageId, (counts.get(t.packageId) ?? 0) + 1);
+      if (t.allowed) counts.set(t.target, (counts.get(t.target) ?? 0) + 1);
     }
   }
   const items = [...counts.entries()];

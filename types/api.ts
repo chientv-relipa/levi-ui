@@ -20,7 +20,7 @@ export interface Health {
 }
 
 export interface AllowedTarget {
-  packageId: string;
+  target: string;
   allowed: boolean;
 }
 
@@ -107,6 +107,71 @@ export interface Stats {
   agents: number;
   fundSavedMist: string;
   byDecision: Record<Decision, number>;
+}
+
+export type Severity = "CRITICAL" | "HIGH" | "MEDIUM" | "LOW";
+
+export interface ApprovalItem extends ActionRecord {
+  severity: Severity;
+}
+
+export interface Approvals {
+  pending: number;
+  critical: number;
+  approved: number;
+  blocked: number;
+  total: number;
+  items: ApprovalItem[];
+}
+
+export type RuleAction = "block" | "escalate" | "flag";
+
+export interface PolicyRule {
+  name: string;
+  detector: string;
+  value: string;
+  action: RuleAction;
+}
+
+export interface Policy {
+  id: string;
+  name: string;
+  severity: Severity;
+  category: string;
+  active: boolean;
+  custom: boolean;
+  description: string;
+  detectionLogic: string;
+  scenarios: string[];
+  rules: PolicyRule[];
+  customization: string;
+}
+
+export interface PoliciesResponse {
+  activePolicies: number;
+  criticalActive: number;
+  totalRules: number;
+  triggeredToday: number;
+  policies: Policy[];
+}
+
+export interface LibraryRule {
+  id: string;
+  name: string;
+  severity: Severity;
+  category: string;
+  description: string;
+  detectionLogic: string;
+  scenarios: string[];
+  rules: PolicyRule[];
+}
+
+export interface CreatePolicyInput {
+  name: string;
+  severity: Severity;
+  description?: string;
+  category?: string;
+  rules?: PolicyRule[];
 }
 
 export interface Reasoning {

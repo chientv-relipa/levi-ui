@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Shield } from "lucide-react";
+import { LeviLogo } from "@/components/brand/levi-logo";
 import { navItems, siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -11,9 +11,7 @@ export function Sidebar() {
   return (
     <aside className="hidden w-60 shrink-0 flex-col border-r bg-sidebar/60 backdrop-blur md:flex">
       <Link href="/" className="flex h-16 items-center gap-2.5 border-b px-5">
-        <span className="flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-sky-400 text-primary-foreground shadow-lg shadow-primary/30">
-          <Shield className="size-4" />
-        </span>
+        <LeviLogo className="size-8 drop-shadow-[0_2px_6px_rgba(16,185,129,0.35)]" />
         <span className="text-base font-semibold tracking-tight text-gradient">{siteConfig.name}</span>
         <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
           firewall

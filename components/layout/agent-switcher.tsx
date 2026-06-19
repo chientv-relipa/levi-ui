@@ -1,32 +1,28 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
-import { useCurrentAccount } from "@mysten/dapp-kit";
-import { ChevronDown, Zap } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Check, ChevronDown, Settings2, Zap } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { buttonVariants } from "@/components/ui/button";
-import { useMyAgents } from "@/lib/hooks/queries";
+import { useActiveAgent } from "@/lib/agent-context";
 import { shortId } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 export function AgentSwitcher() {
-  const account = useCurrentAccount();
-  const pathname = usePathname();
   const router = useRouter();
-  const { data } = useMyAgents(account?.address);
-  const agents = data?.items ?? [];
+  const { agents, activeAgent, activeAgentId, setActiveAgentId } = useActiveAgent();
 
-  if (!account || agents.length === 0) return null;
+  if (agents.length === 0) return null;
 
-  const currentId = pathname.match(/^\/agents\/([^/]+)/)?.[1];
-  const selected = agents.find((a) => a.agentId === currentId) ?? agents[0];
-  const label = selected.name || shortId(selected.agentId);
+  const label = activeAgent?.name || (activeAgent ? shortId(activeAgent.agentId) : "Select agent");
 
   return (
     <DropdownMenu>
@@ -39,16 +35,30 @@ export function AgentSwitcher() {
         <span className="max-w-28 truncate">{label}</span>
         <ChevronDown className="size-3.5 opacity-70" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
-        <DropdownMenuLabel>Your agents</DropdownMenuLabel>
-        {agents.map((a) => (
-          <DropdownMenuItem key={a.agentId} onClick={() => router.push(`/agents/${a.agentId}`)}>
-            <span className="flex size-5 items-center justify-center rounded-md bg-gradient-to-br from-primary to-sky-400 text-primary-foreground">
-              <Zap className="size-3" />
-            </span>
-            <span className="truncate">{a.name || shortId(a.agentId)}</span>
-          </DropdownMenuItem>
-        ))}
+      <DropdownMenuContent align="end" className="w-60">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>Active workspace agent</DropdownMenuLabel>
+          {agents.map((a) => {
+            const selected = a.agentId === activeAgentId;
+            return (
+              <DropdownMenuItem key={a.agentId} onClick={() => setActiveAgentId(a.agentId)}>
+                <span className="flex size-5 items-center justify-center rounded-md bg-gradient-to-br from-primary to-sky-400 text-primary-foreground">
+                  <Zap className="size-3" />
+                </span>
+                <span className="flex-1 truncate">{a.name || shortId(a.agentId)}</span>
+                {selected && <Check className="size-4 text-primary" />}
+              </DropdownMenuItem>
+            );
+          })}
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          onClick={() => activeAgentId && router.push(`/agents/${activeAgentId}`)}
+          disabled={!activeAgentId}
+        >
+          <Settings2 className="size-4" />
+          Manage this agent
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

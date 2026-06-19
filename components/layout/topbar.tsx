@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Shield } from "lucide-react";
+import { LeviLogo } from "@/components/brand/levi-logo";
 import { AgentSwitcher } from "@/components/layout/agent-switcher";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { WalletMenu } from "@/components/layout/wallet-menu";
@@ -14,7 +14,7 @@ export function Topbar() {
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 px-5 backdrop-blur">
       <Link href="/" className="flex items-center gap-2 md:hidden">
-        <Shield className="size-5 text-primary" />
+        <LeviLogo className="size-6" />
         <span className="font-semibold">{siteConfig.name}</span>
       </Link>
 

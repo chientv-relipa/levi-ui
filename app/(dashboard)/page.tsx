@@ -10,6 +10,7 @@ import {
   ShieldAlert,
   ShieldCheck,
 } from "lucide-react";
+import { LeviWordmark } from "@/components/brand/levi-logo";
 import { StatCard } from "@/components/dashboard/stat-card";
 import { RiskTrendChart } from "@/components/dashboard/risk-trend-chart";
 import { TrustedWallets } from "@/components/dashboard/trusted-wallets";
@@ -25,7 +26,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useActions, useAgents, useStats, useSystemConfig } from "@/lib/hooks/queries";
 import { formatScore, mistToSui, toneClasses } from "@/lib/format";
 import { siteConfig } from "@/config/site";
-import { SUI_NETWORK } from "@/lib/sui";
 
 export default function OverviewPage() {
   const stats = useStats();
@@ -51,8 +51,9 @@ export default function OverviewPage() {
       <div className="relative overflow-hidden rounded-2xl border bg-gradient-to-br from-primary/15 via-card to-accent/25 p-6 md:p-8">
         <div className="bg-grid absolute inset-0 opacity-40" />
         <div className="relative flex flex-col gap-3">
+          <LeviWordmark size="lg" tagline className="mb-1" />
           <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-            <ShieldCheck className="size-3.5" /> Live firewall · Sui {SUI_NETWORK}
+            <ShieldCheck className="size-3.5" /> Live firewall
           </span>
           <h1 className="max-w-2xl text-3xl font-semibold tracking-tight">
             Every agent action, <span className="text-gradient">scored before it lands</span>.
@@ -102,7 +103,7 @@ export default function OverviewPage() {
               icon={Clock}
               iconClassName="bg-amber-500/15 text-amber-400"
               badge={
-                <Badge variant="outline" className={toneClasses(pending > 0 ? "warning" : "success")}>
+                <Badge variant="outline" className={toneClasses(pending > 0 ? "warning" : "muted")}>
                   {pending > 0 ? "Needs review" : "All clear"}
                 </Badge>
               }
@@ -113,7 +114,7 @@ export default function OverviewPage() {
               icon={AlertTriangle}
               iconClassName="bg-red-500/15 text-red-400"
               badge={
-                <Badge variant="outline" className={toneClasses(totalStrikes > 0 ? "warning" : "success")}>
+                <Badge variant="outline" className={toneClasses("danger")}>
                   {totalStrikes > 0 ? `${totalStrikes} total` : "System protected"}
                 </Badge>
               }
@@ -137,7 +138,7 @@ export default function OverviewPage() {
               <CardTitle className="text-base">Recent activity</CardTitle>
               <p className="text-sm text-muted-foreground">What your agents have been doing.</p>
             </div>
-            <Link href="/actions" className="text-xs text-primary hover:underline">
+            <Link href="/activity" className="text-xs text-primary hover:underline">
               View all →
             </Link>
           </CardHeader>
@@ -147,7 +148,7 @@ export default function OverviewPage() {
             ) : actionItems.length > 0 ? (
               <ActionsTable items={actionItems.slice(0, 8)} />
             ) : (
-              <EmptyState icon={Activity} title="No recent activity" description="Run the Playground to submit one." />
+              <EmptyState icon={Activity} title="No recent activity" description="Actions will appear here once your agents submit them." />
             )}
           </CardContent>
         </Card>
@@ -198,9 +199,9 @@ export default function OverviewPage() {
 
       {/* quick links */}
       <div className="flex flex-wrap gap-2">
-        <Link href="/actions" className={buttonVariants({ variant: "outline", size: "sm" })}>
+        <Link href="/activity" className={buttonVariants({ variant: "outline", size: "sm" })}>
           <ShieldAlert className="size-4" />
-          Review actions
+          View activity
         </Link>
         <Link href="/my-agents" className={buttonVariants({ variant: "outline", size: "sm" })}>
           Manage agents

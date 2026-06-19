@@ -28,11 +28,14 @@ export function EscalationActions({
   const refresh = () => {
     queryClient.invalidateQueries({ queryKey: qk.action(actionId) });
     queryClient.invalidateQueries({ queryKey: qk.stats });
+    queryClient.invalidateQueries({ queryKey: qk.approvals });
+    queryClient.invalidateQueries({ queryKey: ["actions"] });
   };
 
   return (
     <div className="flex gap-2">
       <SponsoredTxButton
+        className="flex-1"
         build={() => api.buildApprove(actionId, account.address)}
         execute={(s) => api.resolveAction(actionId, s)}
         successMessage="Action approved"
@@ -42,6 +45,7 @@ export function EscalationActions({
       </SponsoredTxButton>
       <SponsoredTxButton
         variant="destructive"
+        className="flex-1"
         build={() => api.buildReject(actionId, account.address)}
         execute={(s) => api.resolveAction(actionId, s)}
         successMessage="Action rejected"

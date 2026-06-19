@@ -12,7 +12,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import * as api from "@/lib/api/endpoints";
 import { qk } from "@/lib/api/query-keys";
-import { formatAmount, shortId } from "@/lib/format";
+import { formatAmount, mistToSui, shortId } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { Agent } from "@/types/api";
 
@@ -38,12 +38,12 @@ export function AgentManageCard({ agent }: { agent: Agent }) {
       <CardContent className="space-y-4">
         {/* header */}
         <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3">
+          <Link href={`/agents/${agent.agentId}`} className="group flex items-center gap-3">
             <span className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-sky-400 text-primary-foreground shadow-md shadow-primary/25">
               <Zap className="size-5" />
             </span>
             <div>
-              <p className="text-sm font-semibold">
+              <p className="text-sm font-semibold group-hover:underline">
                 {agent.name || <span className="font-mono">{shortId(agent.agentId)}</span>}
               </p>
               <span className="flex items-center gap-1.5 text-xs">
@@ -58,7 +58,7 @@ export function AgentManageCard({ agent }: { agent: Agent }) {
                 </span>
               </span>
             </div>
-          </div>
+          </Link>
           <CopyButton value={agent.agentId} className="mt-1" />
         </div>
 
@@ -85,7 +85,7 @@ export function AgentManageCard({ agent }: { agent: Agent }) {
           <div className="flex items-center justify-between gap-2 rounded-lg border bg-muted/30 px-3 py-2">
             <AddressChip value={agent.agentWallet} kind="address" />
             <span className="shrink-0 rounded-md bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
-              Limit: {formatAmount(agent.spendLimit)}
+              Limit: {mistToSui(agent.spendLimit)} SUI
             </span>
           </div>
         </div>

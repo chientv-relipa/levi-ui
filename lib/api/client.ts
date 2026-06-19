@@ -37,6 +37,11 @@ export async function apiPost<T>(path: string, body: unknown): Promise<T> {
   return parse<T>(res);
 }
 
+export async function apiDelete<T>(path: string): Promise<T> {
+  const res = await fetch(`${BASE}/${path}`, { method: "DELETE" });
+  return parse<T>(res);
+}
+
 export function qs(params: Record<string, string | number | undefined | null>): string {
   const sp = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) {

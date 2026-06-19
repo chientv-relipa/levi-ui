@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <linearGradient id="g" x1="8" y1="5" x2="40" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="0.5" stop-color="#10b981"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="s" x1="24" y1="4" x2="24" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="d" x1="24" y1="28" x2="24" y2="45" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#053b3b" stop-opacity="0"/>
+      <stop offset="1" stop-color="#053b3b" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+  <path id="sh" d="M24 3.5 L39.5 8.6 Q41.8 9.35 41.8 11.8 V23 C41.8 33.4 34.4 41.7 24 44.5 C13.6 41.7 6.2 33.4 6.2 23 V11.8 Q6.2 9.35 8.5 8.6 Z" fill="url(#g)"/>
+  <use href="#sh" fill="url(#s)"/>
+  <use href="#sh" fill="url(#d)"/>
+  <use href="#sh" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.1"/>
+  <g transform="translate(0 0.7)" fill="#053b3b" fill-opacity="0.22">
+    <rect x="17.5" y="13" width="5" height="17.5" rx="2.2"/>
+    <rect x="17.5" y="25.5" width="13" height="5" rx="2.2"/>
+  </g>
+  <g fill="#ffffff">
+    <rect x="17.5" y="13" width="5" height="17.5" rx="2.2"/>
+    <rect x="17.5" y="25.5" width="13" height="5" rx="2.2"/>
+  </g>
+</svg>

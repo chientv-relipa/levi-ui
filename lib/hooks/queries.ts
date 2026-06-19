@@ -10,6 +10,19 @@ export const useSystemConfig = () =>
 export const useStats = () =>
   useQuery({ queryKey: qk.stats, queryFn: api.getStats, refetchInterval: 15_000 });
 
+export const useApprovals = () =>
+  useQuery({ queryKey: qk.approvals, queryFn: api.getApprovals, refetchInterval: 10_000 });
+
+export const usePolicies = (agent?: string) =>
+  useQuery({
+    queryKey: [...qk.policies, agent ?? null],
+    queryFn: () => api.getPolicies(agent),
+    staleTime: 30_000,
+  });
+
+export const useRuleLibrary = () =>
+  useQuery({ queryKey: ["rule-library"], queryFn: api.getRuleLibrary, staleTime: 300_000 });
+
 export const useAgents = () =>
   useQuery({ queryKey: qk.agents, queryFn: api.listAgents, refetchInterval: 15_000 });
 

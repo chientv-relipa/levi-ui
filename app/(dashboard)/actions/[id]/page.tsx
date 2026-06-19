@@ -34,7 +34,7 @@ export default function ActionDetailPage() {
   return (
     <div className="space-y-6">
       <PageHeader title="Action detail" description="Verdict, score, and the analyst's reasoning.">
-        <Link href="/actions" className={buttonVariants({ variant: "outline", size: "sm" })}>
+        <Link href="/activity" className={buttonVariants({ variant: "outline", size: "sm" })}>
           <ArrowLeft className="size-4" />
           Back
         </Link>
